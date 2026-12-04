@@ -1,8 +1,9 @@
 # pi-rustel
 
 A [pi](https://github.com/earendil-works/pi-coding-agent) extension that
-gives agents tools to live-code [Rustel](../README.md): play a set, rewrite
-the sounding score, and hear what the engine did with each save.
+gives agents tools to live-code [Rustel](https://github.com/ekg/rustel):
+play a set, rewrite the sounding score, register sample banks from folders,
+and hear what the engine did with each save.
 
 The extension spawns `rustel play <first score of the set> --watch
 --score-events --no-save-session` and parses the child's stderr. The
@@ -12,12 +13,19 @@ broken one, in which case the last good score keeps playing.
 
 ## Install
 
-Copy or link this folder into `~/.pi/agent/extensions/` (or a project's
-`.pi/extensions/`), or point pi at the entry for a quick test:
-
 ```sh
-pi -e pi-rustel/src/index.ts
+pi install git:github.com/ekg/pi-rustel@v0.1.0     # every session
+pi install -l git:github.com/ekg/pi-rustel@v0.1.0  # just this project
+pi -e git:github.com/ekg/pi-rustel@v0.1.0          # one invocation
 ```
+
+A pinned tag never moves, so an installed version stays put until you install
+a newer one. To follow development instead, install the folder from a clone of
+the Rustel repo (`pi install /path/to/rustel/pi-rustel`) - it is the same code,
+read live from the working tree.
+
+Install one of these, not two: a second copy registers the same tool names and
+pi refuses the duplicate.
 
 The `rustel` binary must be on `PATH`, or pass `binary` to `rustel_start`
 (for example `~/.cargo/bin/rustel`). The extension has no npm dependencies.
